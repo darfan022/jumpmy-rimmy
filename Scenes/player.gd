@@ -10,6 +10,10 @@ extends CharacterBody3D
 
 @onready var head:Node3D=$Head
 @onready var camera:Camera3D=$Head/Camera3D
+
 func_ready() -> void:
-	
-ss
+
+Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func_unhandled_input(event:InputEvent) ->void:
+if event.is_action_pressed("ui_cancel"):
