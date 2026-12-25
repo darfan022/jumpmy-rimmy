@@ -17,3 +17,4 @@ Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func_unhandled_input(event:InputEvent) ->void:
 if event.is_action_pressed("ui_cancel"):
+Input.set_mouse
