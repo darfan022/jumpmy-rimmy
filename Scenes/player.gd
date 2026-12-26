@@ -24,9 +24,9 @@ func _unhandled_input(event: InputEvent) ->void:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		
 	if event is InputEventMouseMotion and Input.get_mouse_mode()==Input.MOUSE_MODE_CAPTURED:
-	rotate_y(-event.relative.x * mouse_sensitivity)
-	camera.rotate_x(-event.relative.y * mouse_sensitivity)
-	camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-85),deg_to_rad(85))
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		camera.rotate_x(-event.relative.y * mouse_sensitivity)
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-85),deg_to_rad(85))
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 
 	var current_speed: float = walk_speed
 
-	if Input.is_actionpressed("crouch"):
+	if Input.is_action_pressed("crouch"):
 		current_speed = crouch_speed
 		head.position.y = lerp(head.position.y, crouching_height, delta * 10.0)
 	else:
@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("sprint"):
 			current_speed = sprint_speed
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalised()
+	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	if direction:
 		velocity.x = direction.x * current_speed
